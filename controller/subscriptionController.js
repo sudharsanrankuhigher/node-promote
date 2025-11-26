@@ -9,7 +9,7 @@ const initTable = require('../config/initable/initTable'); // ✅ correct
 //create subscription
 const createSubscription = async (req, res) => {
     try {
-         await initable.initSubscriptionTable(); 
+         await initTable.initSubscriptionTable(); 
         const { planName, planConnections, planAmount, duration } = req.body;
 
         if (!planName || !planAmount || !planConnections || !duration) {
@@ -48,7 +48,7 @@ const createSubscription = async (req, res) => {
 // UPDATE SUBSCRIPTION
 const updateSubscription = async (req, res) => {
     try {
-         await initable.initSubscriptionTable(); 
+         await initTable.initSubscriptionTable(); 
 
         const subscriptionId = req.params.id;
 
@@ -129,7 +129,7 @@ const updateSubscription = async (req, res) => {
 //Get all subscription lsit
 const getSubscrption = async (req, res) => { 
     try {
-         await initable.initSubscriptionTable(); 
+         await initTable.initSubscriptionTable(); 
 
         const data = await db.query('SELECT * FROM subscription')
         if (!data) {
@@ -157,7 +157,7 @@ const getSubscrption = async (req, res) => {
 
 const deleteSubscription = async (req, res) => {
     try {
-         await initable.initSubscriptionTable(); 
+         await initTable.initSubscriptionTable(); 
 
         const subscriptionId = req.params.id;
         if (!subscriptionId) {

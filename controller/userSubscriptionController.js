@@ -7,7 +7,7 @@ const initTable = require('../config/initable/initTable'); // ✅ correct
 //create subscription
 const createUserSubscription = async (req, res) => {
     try {
-                         await initable.initUserSubscriptionTable(); 
+                         await initTable.initUserSubscriptionTable(); 
         
         const userId = req.user.user_id;   // from token
         const { subscriptionId } = req.body;
@@ -92,7 +92,7 @@ const createUserSubscription = async (req, res) => {
 
 //update user subscription (cancel)
 const updateUserSubscriptionStatus = async (req, res) => {
-                         await initable.initUserSubscriptionTable(); 
+                         await initTable.initUserSubscriptionTable(); 
 
     try {
         const userId = req.user.user_id; 

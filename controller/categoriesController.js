@@ -3,7 +3,7 @@ const jwt = require('jsonwebtoken');
 const initTable = require('../config/initable/initTable'); // ✅ correct
 const createCategories = async (req, res) => {
     try {
-        await initable.initCategoriesTable(); 
+        await initTable.initCategoriesTable(); 
         const { name } = req.body;
 
         if (!req.file) {
@@ -53,7 +53,7 @@ const createCategories = async (req, res) => {
 
 const getCategories = async (req, res) => {
     try {
-        await initable.initCategoriesTable(); 
+        await initTable.initCategoriesTable(); 
         const data = await db.query(`SELECT * FROM categories`);
         if (!data) {
             return res.status(404).send({
@@ -80,7 +80,7 @@ const getCategories = async (req, res) => {
 
 const updateCategories = async (req, res) => {
     try {
-        await initable.initCategoriesTable(); 
+        await initTable.initCategoriesTable(); 
         const categoryId = req.params.id;
 
         if (!categoryId) {
@@ -149,7 +149,7 @@ const updateCategories = async (req, res) => {
 
 const deleteCategory = async (req, res) => {
     try {
-        await initable.initCategoriesTable(); 
+        await initTable.initCategoriesTable(); 
           const categoryId = req.params.id;
         if (!categoryId) {
               return res.status(404).send({

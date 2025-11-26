@@ -10,6 +10,7 @@ const createbanner = async (req, res) => {
 
        await initTable.initBannerTable();
 
+
         const { name } = req.body;
 
         if (!req.file) {

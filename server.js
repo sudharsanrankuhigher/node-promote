@@ -4,7 +4,7 @@ const morgan = require("morgan");
 const cookieParser = require("cookie-parser");
 const dotenv = require("dotenv");
 const mysqlpool = require("./config/db");
-const { initUsersTable } = require("./config/initable/initTable");
+const { initUsersTable, initBannerTable, initCategoriesTable, initSubscriptionTable, initUserSubscriptionTable, initInfluencerTable, initInfluencerSocialTable } = require("./config/initable/initTable");
 
 
 dotenv.config();
@@ -14,6 +14,13 @@ const app = express();
 // Initialize DB tables on server start
 (async () => {
   await initUsersTable();
+  await initBannerTable();
+  await initCategoriesTable();
+  await initSubscriptionTable();
+  await initUserSubscriptionTable();
+  await initInfluencerTable();
+  await initInfluencerSocialTable();
+
 })();
 
 app.use(morgan("dev"));

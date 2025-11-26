@@ -122,12 +122,11 @@ const initUserSubscriptionTable = async () => {
         console.log("❌ Error creating user_subscription table:", error);
     }
 };
-
-
 const initInfluencerTable = async () => {
     try {
-                      const connected = await checkDatabaseConnection();
+        const connected = await checkDatabaseConnection();
         if (!connected) throw new Error("Cannot create table: DB not connected");
+
         await db.query(`
             CREATE TABLE IF NOT EXISTS influencer_table (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -140,21 +139,22 @@ const initInfluencerTable = async () => {
                 phone BIGINT(20),
                 alternative_phone BIGINT(20),
                 email VARCHAR(155),
-                createdAt DATE DEFAULT CURRENT_DATE,
-                updatedAt DATE DEFAULT CURRENT_DATE ON UPDATE CURRENT_DATE
+                createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+                updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
             )
         `);
+
         console.log("✔ influencer_table ready");
     } catch (error) {
-        console.log("❌ Error creating influencer_table:", error);
+        console.error("❌ Error creating influencer_table:", error);
     }
 };
 
-
 const initInfluencerSocialTable = async () => {
     try {
-                      const connected = await checkDatabaseConnection();
+        const connected = await checkDatabaseConnection();
         if (!connected) throw new Error("Cannot create table: DB not connected");
+
         await db.query(`
             CREATE TABLE IF NOT EXISTS influencer_social (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -164,15 +164,17 @@ const initInfluencerSocialTable = async () => {
                 facebook_subscription BIGINT DEFAULT 0,
                 views BIGINT DEFAULT 0,
                 service_id JSON,
-                createdAt DATE DEFAULT CURRENT_DATE,
-                updatedAt DATE DEFAULT CURRENT_DATE ON UPDATE CURRENT_DATE
+                createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+                updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
             )
         `);
+
         console.log("✔ influencer_social table ready");
     } catch (error) {
-        console.log("❌ Error creating influencer_social table:", error);
+        console.error("❌ Error creating influencer_social table:", error);
     }
 };
+
 
 
 
