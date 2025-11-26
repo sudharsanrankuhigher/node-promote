@@ -29,8 +29,8 @@ const db = mysql.createPool({
   database: process.env.DB_NAME,
   port: process.env.DB_PORT,
   ssl: {
-    // rejectUnauthorized: true
-    ca: fs.readFileSync(__dirname + '/../certs/ca.pem')
+    rejectUnauthorized: true
+    // ca: fs.readFileSync(__dirname + '/../certs/ca.pem')
   }
 });
 
