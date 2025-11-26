@@ -1,11 +1,15 @@
 const db = require("../config/db");
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const initTable = require('../config/initable/initTable'); // ✅ correct
+
 
 
 
 const registerUser = async (req, res) => {
     try {
+                 await initable.initUsersTable(); 
+
         const { phone } = req.body;
 
         if (!phone) {
@@ -44,6 +48,7 @@ const registerUser = async (req, res) => {
 
 const verifyOTP = async (req, res) => {
     try {
+
         const { phone, otp } = req.body;
 
         const [rows] = await db.query(
@@ -76,6 +81,7 @@ const verifyOTP = async (req, res) => {
 
 const createPassword = async (req, res) => {
     try {
+        
         const { phone, password } = req.body;
 
         const hash = await bcrypt.hash(password, 10);
@@ -105,6 +111,8 @@ const createPassword = async (req, res) => {
 
     const login = async (req, res) => {
         try {
+                 await initable.initUsersTable(); 
+
             const { phone, password } = req.body;
 
             if (!phone || !password) {
@@ -173,6 +181,10 @@ const createPassword = async (req, res) => {
 
 const getUserMe = async (req, res) => {
     try {
+
+                 await initable.initUsersTable(); 
+
+        
         // req.user is automatically set by authMiddleware from JWT
         const userId = req.user.user_id;
         const [rows] = await db.query(
@@ -235,6 +247,9 @@ const getUserMe = async (req, res) => {
 
 const aboutUser = async (req, res) => {
     try {
+
+                 await initable.initUsersTable(); 
+
         const userId = req.user.user_id;
 
          if (!userId) {

@@ -1,6 +1,7 @@
 const db = require("../config/db");
 const jwt = require('jsonwebtoken');
-const  formatDateToMysql  = require("../helper/helperFunction");
+const formatDateToMysql = require("../helper/helperFunction");
+const initTable = require('../config/initable/initTable'); // ✅ correct
 
 
 
@@ -8,6 +9,7 @@ const  formatDateToMysql  = require("../helper/helperFunction");
 //create subscription
 const createSubscription = async (req, res) => {
     try {
+         await initable.initSubscriptionTable(); 
         const { planName, planConnections, planAmount, duration } = req.body;
 
         if (!planName || !planAmount || !planConnections || !duration) {
@@ -46,6 +48,8 @@ const createSubscription = async (req, res) => {
 // UPDATE SUBSCRIPTION
 const updateSubscription = async (req, res) => {
     try {
+         await initable.initSubscriptionTable(); 
+
         const subscriptionId = req.params.id;
 
         if (!subscriptionId) {
@@ -125,6 +129,8 @@ const updateSubscription = async (req, res) => {
 //Get all subscription lsit
 const getSubscrption = async (req, res) => { 
     try {
+         await initable.initSubscriptionTable(); 
+
         const data = await db.query('SELECT * FROM subscription')
         if (!data) {
             return res.status(404).send({
@@ -151,6 +157,8 @@ const getSubscrption = async (req, res) => {
 
 const deleteSubscription = async (req, res) => {
     try {
+         await initable.initSubscriptionTable(); 
+
         const subscriptionId = req.params.id;
         if (!subscriptionId) {
               return res.status(404).send({

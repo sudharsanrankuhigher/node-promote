@@ -1,10 +1,14 @@
 const db = require("../config/db");
-const toMysqlDate =require("../helper/helperFunction");
+const toMysqlDate = require("../helper/helperFunction");
+const initTable = require('../config/initable/initTable'); // ✅ correct
+
 
 
 //create subscription
 const createUserSubscription = async (req, res) => {
     try {
+                         await initable.initUserSubscriptionTable(); 
+        
         const userId = req.user.user_id;   // from token
         const { subscriptionId } = req.body;
 
@@ -88,6 +92,8 @@ const createUserSubscription = async (req, res) => {
 
 //update user subscription (cancel)
 const updateUserSubscriptionStatus = async (req, res) => {
+                         await initable.initUserSubscriptionTable(); 
+
     try {
         const userId = req.user.user_id; 
         const { plan_status,userSubscriptionId } = req.body; 

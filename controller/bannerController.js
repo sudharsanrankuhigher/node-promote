@@ -1,11 +1,15 @@
 const db = require("../config/db");
 const jwt = require('jsonwebtoken');
 const toMysqlDate = require("../helper/helperFunction");
+const initTable = require('../config/initable/initTable'); // ✅ correct
 
 
 
 const createbanner = async (req, res) => {
     try {
+
+       await initTable.initBannerTable();
+
         const { name } = req.body;
 
         if (!req.file) {
@@ -58,6 +62,8 @@ const createbanner = async (req, res) => {
 
 const getbanner = async (req, res) => {
     try {
+       await initTable.initBannerTable();
+
         const [data] = await db.query(`SELECT * FROM banner ORDER BY id DESC`);
 
         res.status(200).send({
@@ -79,6 +85,8 @@ const getbanner = async (req, res) => {
 
 const updatebanner = async (req, res) => {
     try {
+       await initTable.initBannerTable();
+
         const bannerId = req.params.id;
 
         if (!bannerId) {
@@ -150,6 +158,8 @@ const updatebanner = async (req, res) => {
 
 const deletebanner = async (req, res) => {
     try {
+       await initTable.initBannerTable();
+
           const bannerId = req.params.id;
         if (!bannerId) {
               return res.status(404).send({
