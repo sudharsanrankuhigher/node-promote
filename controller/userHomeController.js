@@ -97,6 +97,23 @@ if (banner[0].length === 0) {
     banner = []
 }
         
+                // 🔹 Fetch user subscriptions with subscription details
+        const [subscriptions] = await db.query(
+            `SELECT us.id AS user_subscription_id,
+                    us.subscription_id,
+                    us.start_date,
+                    us.end_date,
+                    us.plan_status,
+                    us.updatedAt,
+                    s.plan_name,
+                    s.plan_connections,
+                    s.plan_amount,
+                    s.duration
+             FROM user_subscription us
+             JOIN subscription s ON us.subscription_id = s.id
+             WHERE us.user_id = ?`,
+            [user.user_id]
+        );
 
         return res.status(200).json({
             success: true,
@@ -104,7 +121,8 @@ if (banner[0].length === 0) {
             data: {
                 banner: banner[0],
                 service : serviceRows,
-                spotLigtPick : finalData
+                spotLigtPick: finalData,
+                subscriptions: subscriptions
             }
         });
 
