@@ -2,18 +2,20 @@ const db = require("../config/db");
 const  parseServiceIds  = require("../helper/parseId");
 
 
-
 const homegetDetails = async (req, res) => {
     try {
+        const userId = req.user?.user_id;
 
-        const userId = req.user.user_id;
-        if (userId.length === 0) {
-            return res.status(500).json({ status: 404, message: "User not found", error });
+        if (!userId) {
+            return res.status(404).json({ status: 404, message: "User not found" });
         }
-        console.log('user id' , userId)
+
+        console.log("User ID:", userId);
 
         // 1️⃣ Get all influencers
-        const [influencers] = await db.query("SELECT id, name, image FROM influencer_table");
+        const [influencers] = await db.query(
+            "SELECT id, name, image FROM influencer_table"
+        );
 
         let finalData = [];
 
@@ -24,7 +26,7 @@ const homegetDetails = async (req, res) => {
                 [inf.id]
             );
 
-            // No social → push empty response
+            // If no social entries → push empty data
             if (social.length === 0) {
                 finalData.push({
                     id: inf.id,
@@ -40,13 +42,12 @@ const homegetDetails = async (req, res) => {
                 continue;
             }
 
-            // 3️⃣ Loop: calculate totals
+            // 3️⃣ Calculate totals
             let totalViews = 0;
             let instagram = 0;
             let youtube = 0;
             let facebook = 0;
             let updatedAt = null;
-
             let serviceIds = [];
 
             social.forEach(item => {
@@ -55,27 +56,28 @@ const homegetDetails = async (req, res) => {
                 youtube += item.youtube_subscribe || 0;
                 facebook += item.facebook_subscribe || 0;
 
-                // serviceIds.push(item.services_id);
-                 let ids = parseServiceIds(item.services_id || "[]");  // "[1,2,3]" → [1,2,3]
-                serviceIds.push(...ids);  
-                updatedAt = item.updatedAt; // last updated
-                console.log("item.services_id",item.services_id)
+                const ids = parseServiceIds(item.services_id || "[]");
+                serviceIds.push(...ids);
+
+                updatedAt = item.updatedAt;
             });
-            console.log("serviceIds",serviceIds)
+
+            // Avoid empty IN () error
+            if (serviceIds.length === 0) serviceIds = [0];
 
             // 4️⃣ Get category names for services
-            let [categories] = await db.query(
-                `SELECT id, category_name 
-                 FROM categories 
-                 WHERE id IN (?)`,
-                 [serviceIds]
+            const [categories] = await db.query(
+                `SELECT id, category_name FROM categories WHERE id IN (?)`,
+                [serviceIds]
             );
 
-            // 5️⃣ Prepare final influencer object
+            // 5️⃣ Final influencer object
             finalData.push({
                 id: inf.id,
                 influencer_name: inf.name,
-                image: inf.image || 'http://localhost:5050/uploads/categories/1763789381447.png',
+                image:
+                    inf.image ||
+                    "http://localhost:5050/uploads/categories/1763789381447.png",
                 total_views: totalViews,
                 instagram_subscribe: instagram,
                 youtube_subscribe: youtube,
@@ -88,53 +90,52 @@ const homegetDetails = async (req, res) => {
             });
         }
 
-     let [serviceRows] = await db.query(`SELECT * FROM categories`);
-if (!serviceRows || serviceRows.length === 0) {
-    serviceRows = [];
-}
-const banner = await db.query(`SELECT * FROM banner`)
-if (banner[0].length === 0) {
-    banner = []
-}
-        
-                // 🔹 Fetch user subscriptions with subscription details
+        // 6️⃣ Categories (Service list)
+        let [serviceRows] = await db.query(`SELECT * FROM categories`);
+        if (!serviceRows) serviceRows = [];
+
+        // 7️⃣ Banner
+        const [bannerRows] = await db.query(`SELECT * FROM banner`);
+
+        // 8️⃣ User subscriptions
         const [subscriptions] = await db.query(
-            `SELECT us.id AS user_subscription_id,
-                    us.subscription_id,
-                    us.start_date,
-                    us.end_date,
-                    us.plan_status,
-                    us.updatedAt,
-                    s.plan_name,
-                    s.plan_connections,
-                    s.plan_amount,
-                    s.duration
-             FROM user_subscription us
-             JOIN subscription s ON us.subscription_id = s.id
-             WHERE us.user_id = ?`,
-            [user.user_id]
+            `SELECT 
+                us.id AS user_subscription_id,
+                us.subscription_id,
+                us.start_date,
+                us.end_date,
+                us.plan_status,
+                us.updatedAt,
+                s.plan_name,
+                s.plan_connections,
+                s.plan_amount,
+                s.duration
+            FROM user_subscription us
+            JOIN subscription s ON us.subscription_id = s.id
+            WHERE us.user_id = ?`,
+            [userId]
         );
 
+        // 9️⃣ Final response
         return res.status(200).json({
             success: true,
             message: "Influencer home data fetched successfully",
             data: {
-                banner: banner[0],
-                service : serviceRows,
+                banner: bannerRows,
+                service: serviceRows,
                 spotLigtPick: finalData,
                 subscriptions: subscriptions
             }
         });
 
     } catch (error) {
-        console.log(error);
-        res.status(500).send({
+        console.log("Error:", error);
+        return res.status(500).json({
             success: false,
             message: "Fetch home failed",
             error
         });
     }
 };
-
 
 module.exports = {homegetDetails}
