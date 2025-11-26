@@ -7,11 +7,14 @@ const checkDatabaseConnection = async () => {
 
         if (currentDb) {
             console.log(`📌 Connected to database: ${currentDb}`);
+            return true; // optional: return true if connected
         } else {
-            console.log("❌ No database selected");
+            console.error("❌ No database selected! Check DB_NAME in .env");
+            return false;
         }
     } catch (error) {
-        console.log("❌ Database connection error:", error);
+        console.error("❌ Database connection error:", error);
+        return false;
     }
 };
 

@@ -6,7 +6,8 @@ const checkDatabaseConnection = require("../../utils/dbCheck");
 
 const initBannerTable = async () => {
     try {
-                await checkDatabaseConnection();   // <--- COMMON FUNCTION
+                 const connected = await checkDatabaseConnection();
+        if (!connected) throw new Error("Cannot create table: DB not connected");
 
         await db.query(`
             CREATE TABLE IF NOT EXISTS banner (
@@ -27,8 +28,8 @@ const initBannerTable = async () => {
 
 const initCategoriesTable = async () => {
     try {
-                await checkDatabaseConnection();   // <--- COMMON FUNCTION
-
+                   const connected = await checkDatabaseConnection();
+        if (!connected) throw new Error("Cannot create table: DB not connected");
         await db.query(`
             CREATE TABLE IF NOT EXISTS categories (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -49,8 +50,8 @@ const initCategoriesTable = async () => {
 
 const initSubscriptionTable = async () => {
     try {
-                await checkDatabaseConnection();   // <--- COMMON FUNCTION
-
+                  const connected = await checkDatabaseConnection();
+        if (!connected) throw new Error("Cannot create table: DB not connected");
         await db.query(`
             CREATE TABLE IF NOT EXISTS subscription (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -69,10 +70,11 @@ const initSubscriptionTable = async () => {
     }
 };
 
-
+// /${process.env.DBDB_NAME}.
 const initUsersTable = async () => {
     try {
-                await checkDatabaseConnection();   // <--- COMMON FUNCTION
+                  const connected = await checkDatabaseConnection();
+        if (!connected) throw new Error("Cannot create table: DB not connected");
 
         await db.query(`
             CREATE TABLE IF NOT EXISTS users (
@@ -100,8 +102,8 @@ const initUsersTable = async () => {
 
 const initUserSubscriptionTable = async () => {
     try {
-                await checkDatabaseConnection();   // <--- COMMON FUNCTION
-
+                  const connected = await checkDatabaseConnection();
+        if (!connected) throw new Error("Cannot create table: DB not connected");
         await db.query(`
             CREATE TABLE IF NOT EXISTS user_subscription (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -124,8 +126,8 @@ const initUserSubscriptionTable = async () => {
 
 const initInfluencerTable = async () => {
     try {
-                await checkDatabaseConnection();   // <--- COMMON FUNCTION
-
+                      const connected = await checkDatabaseConnection();
+        if (!connected) throw new Error("Cannot create table: DB not connected");
         await db.query(`
             CREATE TABLE IF NOT EXISTS influencer_table (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -151,8 +153,8 @@ const initInfluencerTable = async () => {
 
 const initInfluencerSocialTable = async () => {
     try {
-                await checkDatabaseConnection();   // <--- COMMON FUNCTION
-
+                      const connected = await checkDatabaseConnection();
+        if (!connected) throw new Error("Cannot create table: DB not connected");
         await db.query(`
             CREATE TABLE IF NOT EXISTS influencer_social (
                 id INT AUTO_INCREMENT PRIMARY KEY,
