@@ -1,9 +1,13 @@
 // helpers/tableInit.js
 
 const db = require("../db"); // adjust path to your DB connection
+const checkDatabaseConnection = require("../../utils/dbCheck");
+
 
 const initBannerTable = async () => {
     try {
+                await checkDatabaseConnection();   // <--- COMMON FUNCTION
+
         await db.query(`
             CREATE TABLE IF NOT EXISTS banner (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -23,6 +27,8 @@ const initBannerTable = async () => {
 
 const initCategoriesTable = async () => {
     try {
+                await checkDatabaseConnection();   // <--- COMMON FUNCTION
+
         await db.query(`
             CREATE TABLE IF NOT EXISTS categories (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -43,6 +49,8 @@ const initCategoriesTable = async () => {
 
 const initSubscriptionTable = async () => {
     try {
+                await checkDatabaseConnection();   // <--- COMMON FUNCTION
+
         await db.query(`
             CREATE TABLE IF NOT EXISTS subscription (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -64,6 +72,8 @@ const initSubscriptionTable = async () => {
 
 const initUsersTable = async () => {
     try {
+                await checkDatabaseConnection();   // <--- COMMON FUNCTION
+
         await db.query(`
             CREATE TABLE IF NOT EXISTS users (
                 user_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -75,7 +85,7 @@ const initUsersTable = async () => {
                 user_type VARCHAR(450),
                 password VARCHAR(450),
                 image VARCHAR(450),
-                name VARCHAR(100) NOT NULL,
+                name VARCHAR(100),
                 otp VARCHAR(6) NOT NULL
             )
         `);
@@ -90,6 +100,8 @@ const initUsersTable = async () => {
 
 const initUserSubscriptionTable = async () => {
     try {
+                await checkDatabaseConnection();   // <--- COMMON FUNCTION
+
         await db.query(`
             CREATE TABLE IF NOT EXISTS user_subscription (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -110,54 +122,56 @@ const initUserSubscriptionTable = async () => {
 };
 
 
-
 const initInfluencerTable = async () => {
     try {
+                await checkDatabaseConnection();   // <--- COMMON FUNCTION
+
         await db.query(`
-            CREATE TABLE IF NOT EXISTS user_subscription (
-              id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(250) NOT NULL,
-    image VARCHAR(450),
-    city VARCHAR(100),
-    state VARCHAR(100),
-    latitude VARCHAR(155),
-    longitude VARCHAR(155),
-    phone BIGINT(20),
-    alternative_phone BIGINT(20),
-    email VARCHAR(155),
-    createdAt DATE DEFAULT CURRENT_DATE,
-    updatedAt DATE DEFAULT CURRENT_DATE ON UPDATE CURRENT_DATE
+            CREATE TABLE IF NOT EXISTS influencer_table (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                name VARCHAR(250) NOT NULL,
+                image VARCHAR(450),
+                city VARCHAR(100),
+                state VARCHAR(100),
+                latitude VARCHAR(155),
+                longitude VARCHAR(155),
+                phone BIGINT(20),
+                alternative_phone BIGINT(20),
+                email VARCHAR(155),
+                createdAt DATE DEFAULT CURRENT_DATE,
+                updatedAt DATE DEFAULT CURRENT_DATE ON UPDATE CURRENT_DATE
             )
         `);
-
-        console.log("✔ InfluencerTablen table ready");
+        console.log("✔ influencer_table ready");
     } catch (error) {
-        console.log("❌ Error creating InfluencerTable table:", error);
+        console.log("❌ Error creating influencer_table:", error);
     }
 };
 
 
-const initInfluencerSocialable = async () => {
+const initInfluencerSocialTable = async () => {
     try {
+                await checkDatabaseConnection();   // <--- COMMON FUNCTION
+
         await db.query(`
-            CREATE TABLE IF NOT EXISTS user_subscription (
-            id INT AUTO_INCREMENT PRIMARY KEY,
-    influencer_id INT NOT NULL,
-    instagram_subscription BIGINT DEFAULT 0,
-    youtube_subscription BIGINT DEFAULT 0,
-    facebook_subscription BIGINT DEFAULT 0,
-    views BIGINT DEFAULT 0,
-    service_id JSON,
-    createdAt DATE DEFAULT CURRENT_DATE,
-    updatedAt DATE DEFAULT CURRENT_DATE ON UPDATE CURRENT_DATE,
+            CREATE TABLE IF NOT EXISTS influencer_social (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                influencer_id INT NOT NULL,
+                instagram_subscription BIGINT DEFAULT 0,
+                youtube_subscription BIGINT DEFAULT 0,
+                facebook_subscription BIGINT DEFAULT 0,
+                views BIGINT DEFAULT 0,
+                service_id JSON,
+                createdAt DATE DEFAULT CURRENT_DATE,
+                updatedAt DATE DEFAULT CURRENT_DATE ON UPDATE CURRENT_DATE
             )
         `);
-
-        console.log("✔ InfluencerTablen table ready");
+        console.log("✔ influencer_social table ready");
     } catch (error) {
-        console.log("❌ Error creating InfluencerTable table:", error);
+        console.log("❌ Error creating influencer_social table:", error);
     }
 };
 
 
-module.exports = { initBannerTable,initCategoriesTable, initSubscriptionTable,initUsersTable, initUserSubscriptionTable, initInfluencerTable, initInfluencerSocialable };
+
+module.exports = { initBannerTable,initCategoriesTable, initSubscriptionTable,initUsersTable, initUserSubscriptionTable, initInfluencerTable, initInfluencerSocialTable };

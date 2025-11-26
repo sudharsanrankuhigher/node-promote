@@ -8,7 +8,7 @@ const initTable = require('../config/initable/initTable'); // ✅ correct
 
 const registerUser = async (req, res) => {
     try {
-                 await initable.initUsersTable(); 
+                 await initTable.initUsersTable(); 
 
         const { phone } = req.body;
 
@@ -111,7 +111,7 @@ const createPassword = async (req, res) => {
 
     const login = async (req, res) => {
         try {
-                 await initable.initUsersTable(); 
+                 await initTable.initUsersTable(); 
 
             const { phone, password } = req.body;
 
@@ -182,7 +182,7 @@ const createPassword = async (req, res) => {
 const getUserMe = async (req, res) => {
     try {
 
-                 await initable.initUsersTable(); 
+                 await initTable.initUsersTable(); 
 
         
         // req.user is automatically set by authMiddleware from JWT
@@ -248,7 +248,7 @@ const getUserMe = async (req, res) => {
 const aboutUser = async (req, res) => {
     try {
 
-                 await initable.initUsersTable(); 
+                 await initTable.initUsersTable(); 
 
         const userId = req.user.user_id;
 
