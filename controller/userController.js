@@ -147,29 +147,32 @@ const createPassword = async (req, res) => {
                 sameSite: 'strict',
             });
 
-              // 🔹 Fetch user subscriptions with subscription details
-        const [subscriptions] = await db.query(
-            `SELECT us.id AS user_subscription_id,
-                    us.subscription_id,
-                    us.start_date,
-                    us.end_date,
-                    us.plan_status,
-                    us.updatedAt,
-                    s.plan_name,
-                    s.plan_connections,
-                    s.plan_amount,
-                    s.duration
-             FROM user_subscription us
-             JOIN subscription s ON us.subscription_id = s.id
-             WHERE us.user_id = ?`,
-            [user.user_id]
-        );
+        //       // 🔹 Fetch user subscriptions with subscription details
+        // const [subscriptions] = await db.query(
+        //     `SELECT us.id AS user_subscription_id,
+        //             us.subscription_id,
+        //             us.start_date,
+        //             us.end_date,
+        //             us.plan_status,
+        //             us.updatedAt,
+        //             s.plan_name,
+        //             s.plan_connections,
+        //             s.plan_amount,
+        //             s.duration
+        //      FROM user_subscription us
+        //      JOIN subscription s ON us.subscription_id = s.id
+        //      WHERE us.user_id = ?`,
+        //     [user.user_id]
+        // );
 
             return res.status(200).json({
                 status: 200,
                 message: "Login successful",
                 token,
-                user: { user_id: user.user_id, user_phone: user.phone_number, subscriptions },
+                user: {
+                    user_id: user.user_id, user_phone: user.phone_number
+                    // , subscriptions
+                },
             });
 
         } catch (error) {

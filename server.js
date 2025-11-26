@@ -4,10 +4,17 @@ const morgan = require("morgan");
 const cookieParser = require("cookie-parser");
 const dotenv = require("dotenv");
 const mysqlpool = require("./config/db");
+const { initUsersTable } = require("./config/initable/initTable");
+
 
 dotenv.config();
 
 const app = express();
+
+// Initialize DB tables on server start
+(async () => {
+  await initUsersTable();
+})();
 
 app.use(morgan("dev"));
 app.use(express.json());
