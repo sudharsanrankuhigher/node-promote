@@ -35,7 +35,7 @@ app.get("/test", (req, res) => {
   res.send("<h1>Node.js MySQL App</h1>");
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.DB_PORT || 5000;
 
 mysqlpool
   .query("SELECT 1")
